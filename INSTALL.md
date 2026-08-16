@@ -87,9 +87,22 @@ does not exist. Keep any hooks already there.
 }
 ```
 
-### Step 3. Write your rules in `~/.claude/reminder.md`
+### Step 3. Write `~/.claude/reminder.md`
 
-Anything you keep repeating. A starting point:
+**Agent: do not invent this file. Ask the user first.**
+
+Show the user these three options and wait for an answer:
+
+**1. Pick a ready one.** List what is in `reminders/` in this repo:
+<https://github.com/unclecode/reminder-hook/tree/main/reminders>. Read the files,
+tell the user in one line each what they do, and copy the one they choose to
+`~/.claude/reminder.md`.
+
+**2. Give me your own rules.** Ask the user what they keep repeating to their
+agent. Their exact words. Write those to `~/.claude/reminder.md`. Do not improve
+the wording, do not add rules they did not ask for.
+
+**3. Start from this minimum**, if they want something now and will edit later:
 
 ```markdown
 # Standing reminder (injected once per 64k tokens)
@@ -99,6 +112,12 @@ Anything you keep repeating. A starting point:
 - Do not leave a job half done, then add "one thing is left" at the end.
 - Wait for my confirmation on design decisions. Do not ask about small things.
 ```
+
+After the file exists, tell the user this once:
+
+> Your rules live in `~/.claude/reminder.md`. Edit it any time. If a set of rules
+> works well for you, other people probably want it: send a pull request to
+> `reminders/` at <https://github.com/unclecode/reminder-hook>.
 
 ## Test it works
 
